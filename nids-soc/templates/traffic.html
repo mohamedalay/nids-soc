@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Traffic Analysis</h1><p>Analyse des métadonnées de flux (sans lecture des charges utiles, compatible trafic chiffré).</p></div>
+  <div class="actions"><select id="source"><option value="all">Toutes sources</option><option value="simulation">Simulation labo</option><option value="capture">Capture live</option><option value="csv">Import CSV</option><option value="api">API</option></select>
+  <div class="seg" id="rangeSeg"><button data-r="1h">1h</button><button data-r="6h">6h</button><button data-r="24h" class="on">24h</button><button data-r="7d">7d</button></div></div></div>
+<section class="kpis" id="kpis"></section>
+<section class="grid g3">
+  <article class="panel"><header><h2>Protocoles</h2></header><div class="chart-box sm"><canvas id="cProto"></canvas></div></article>
+  <article class="panel"><header><h2>Trafic chiffré (TLS, déduit du port)</h2></header><div class="chart-box sm"><canvas id="cTls"></canvas></div><p class="muted small" id="tlsNote"></p></article>
+  <article class="panel"><header><h2>Taille moyenne des paquets</h2></header><div class="chart-box sm"><canvas id="cSize"></canvas></div></article>
+</section>
+<section class="grid g2">
+  <article class="panel"><header><h2>Top sources (talkers)</h2></header><div class="tbl-wrap"><table><thead><tr><th>IP source</th><th class="num">Flux</th><th class="num">Paquets</th><th class="num">Octets</th><th class="num">Signalés</th></tr></thead><tbody id="talkers"></tbody></table></div></article>
+  <article class="panel"><header><h2>Top ports de destination</h2></header><div class="tbl-wrap"><table><thead><tr><th>Port</th><th>Service</th><th class="num">Flux</th><th class="num">Signalés</th></tr></thead><tbody id="ports"></tbody></table></div></article>
+</section>
+<article class="panel"><header><h2>{{ icon('upload') }}Analyser un fichier CSV de flux</h2><div class="right"><a class="link" href="/api/flows/template.csv">Télécharger le modèle</a></div></header>
+  <p class="muted" style="margin-top:0">Chaque ligne est classée par les signatures et le modèle actif, enregistrée (source « Import CSV ») et peut déclencher des alertes. Colonnes : ts (optionnel), src_ip, dst_ip, src_port, dst_port, proto, duration, fwd_packets, bwd_packets, fwd_bytes, bwd_bytes, syn_count, rst_count, true_label (optionnel).</p>
+  <div class="filters"><input type="file" id="csvFile" accept=".csv"><button class="btn" id="csvBtn">{{ icon('upload') }}Analyser</button></div>
+  <div id="csvResult"></div></article>
+{% endblock %}

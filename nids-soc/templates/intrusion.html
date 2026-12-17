@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Intrusion Detection</h1><p>Signatures, anomalies ML et décision hybride : règles actives, couverture et comparaison.</p></div>
+  <div class="actions"><div class="seg" id="rangeSeg"><button data-r="1h">1h</button><button data-r="6h">6h</button><button data-r="24h" class="on">24h</button><button data-r="7d">7d</button></div></div></div>
+<section class="grid g3">
+  <article class="panel"><header><h2>Menaces par type</h2></header><div class="chart-box sm"><canvas id="cType"></canvas></div></article>
+  <article class="panel"><header><h2>Détecteur à l'origine</h2></header><div class="chart-box sm"><canvas id="cDet"></canvas></div></article>
+  <article class="panel"><header><h2>Accord signature / ML</h2></header><div class="tbl-wrap"><table class="cm" id="agree"></table></div><p class="muted small">Nombre de flux selon que chaque méthode les juge suspects.</p></article>
+</section>
+<article class="panel"><header><h2>{{ icon('shield') }}Règles de signature</h2><div class="right"><a class="link" href="/settings">Modifier les seuils →</a></div></header>
+  <div class="tbl-wrap"><table><thead><tr><th>Règle</th><th>Classe</th><th>Description</th><th class="num">Seuil</th><th>État</th><th class="num">Flux détectés</th></tr></thead><tbody id="rules"></tbody></table></div></article>
+<article class="panel"><header><h2>{{ icon('brain') }}Signature vs Anomalie ML vs Hybride</h2><div class="right muted small" id="truthNote"></div></header>
+  <div class="tbl-wrap"><table><thead><tr><th>Méthode</th><th class="num">Précision</th><th class="num">Rappel</th><th class="num">F1</th><th class="num">Faux positifs</th><th class="num">Faux négatifs</th><th class="num">Taux de FP</th></tr></thead><tbody id="truth"></tbody></table></div>
+  <div class="chart-box sm" style="margin-top:12px"><canvas id="cTruth"></canvas></div></article>
+<article class="panel"><header><h2>Dernières détections</h2></header><div class="tbl-wrap"><table><thead><tr><th>Heure</th><th>Classe</th><th>Source</th><th>Destination</th><th>Risque</th><th>Détecteur</th><th>Règle</th><th>ML</th></tr></thead><tbody id="latest"></tbody></table></div></article>
+{% endblock %}

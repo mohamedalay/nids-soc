@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p>Détection, capture, compte administrateur et gestion des données.</p></div></div>
+<section class="grid g2">
+  <article class="panel"><header><h2>{{ icon('shield') }}Détection</h2></header>
+    <div class="form-row"><label for="active_model">Modèle ML actif</label><select id="active_model"></select><div class="hint">Utilisé par le pipeline pour classer chaque nouveau flux.</div></div>
+    <div class="form-row"><label for="window_seconds">Fenêtre d'agrégation (s)</label><input type="number" id="window_seconds" min="2" max="60"><div class="hint">Durée sur laquelle on compte les connexions par source / cible (s'applique au prochain démarrage).</div></div>
+    <div class="form-row"><label for="sig_portscan_ports">Seuil scan de ports</label><input type="number" id="sig_portscan_ports" min="3" max="500"><div class="hint">Ports distincts visés par une source dans la fenêtre.</div></div>
+    <div class="form-row"><label for="sig_dos_conn">Seuil DoS</label><input type="number" id="sig_dos_conn" min="20" max="5000"><div class="hint">Connexions reçues par une cible dans la fenêtre, sans réponse.</div></div>
+    <div class="form-row"><label for="sig_brute_conn">Seuil brute force</label><input type="number" id="sig_brute_conn" min="3" max="200"><div class="hint">Connexions vers un port d'administration.</div></div>
+    <div class="form-row"><label>Règles activées</label><div class="filters" style="margin:0">
+      <label class="muted"><span class="switch"><input type="checkbox" id="sig_en_dos"><span></span></span> DoS</label><label class="muted"><span class="switch"><input type="checkbox" id="sig_en_portscan"><span></span></span> Scan</label>
+      <label class="muted"><span class="switch"><input type="checkbox" id="sig_en_brute"><span></span></span> Brute force</label><label class="muted"><span class="switch"><input type="checkbox" id="sig_en_badport"><span></span></span> Ports suspects</label></div></div>
+    <div class="form-row"><label for="sim_interval">Intervalle simulation (s)</label><input type="number" id="sim_interval" min="1" max="10"><div class="hint">Fréquence des lots de trafic simulé.</div></div>
+    <button class="btn" id="saveDet" style="margin-top:12px">Enregistrer</button></article>
+  <div class="grid">
+    <article class="panel"><header><h2>{{ icon('wifi') }}Capture live</h2></header>
+      <div class="form-row"><label for="capture_interface">Interface réseau</label><input type="text" id="capture_interface" list="ifaces" maxlength="200" placeholder="(par défaut)"><datalist id="ifaces"></datalist></div>
+      <div class="form-row"><label for="capture_filter">Filtre BPF</label><input type="text" id="capture_filter" maxlength="200" placeholder="ip"><div class="hint">Ex. « ip » ou « tcp port 443 ». Npcap requis sous Windows.</div></div>
+      <button class="btn" id="saveCap" style="margin-top:12px">Enregistrer</button></article>
+    <article class="panel"><header><h2>{{ icon('lock') }}Mot de passe administrateur</h2></header>
+      <div class="form-row"><label for="pwCur">Mot de passe actuel</label><input type="password" id="pwCur" autocomplete="current-password"></div>
+      <div class="form-row"><label for="pwNew">Nouveau mot de passe</label><input type="password" id="pwNew" autocomplete="new-password"><div class="hint">10 caractères minimum, avec majuscule et chiffre ou symbole.</div></div>
+      <button class="btn" id="savePw" style="margin-top:12px">Changer le mot de passe</button></article>
+    <article class="panel"><header><h2>{{ icon('db') }}Données</h2></header>
+      <p class="muted" style="margin-top:0" id="dbInfo"></p>
+      <div class="filters"><select id="histDays"><option value="1">1 jour</option><option value="3">3 jours</option><option value="7" selected>7 jours</option></select><button class="btn ghost" id="histBtn">Générer l'historique de laboratoire</button></div>
+      <div class="progress" hidden id="histProg"><i></i></div><p class="muted small" id="histMsg"></p>
+      <div class="filters"><button class="btn danger sm" data-purge="alerts">Purger les alertes</button><button class="btn danger sm" data-purge="flows">Purger les flux</button><button class="btn danger sm" data-purge="all">Tout purger</button></div></article>
+  </div>
+</section>
+{% endblock %}

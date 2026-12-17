@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>About</h1><p>Architecture, algorithmes et limites de ce NIDS universitaire.</p></div></div>
+<section class="grid g-split">
+  <article class="panel prose"><header><h2>{{ icon('info') }}Fonctionnement</h2></header>
+    <div class="flow"><span class="box">Source de flux<br><small>simulation · CSV · API · capture</small></span><span class="arrow">→</span><span class="box">Extraction<br><small>fenêtre glissante</small></span><span class="arrow">→</span><span class="box">Signatures</span><span class="arrow">+</span><span class="box">Modèle ML</span><span class="arrow">→</span><span class="box">Décision hybride + risque</span><span class="arrow">→</span><span class="box">SQLite · Alertes · Dashboard</span></div>
+    <h3>Deux approches combinées</h3>
+    <p><b>Signature-Based</b> : règles explicites et seuils réglables (scan de ports, DoS, brute force, ports de portes dérobées). Très précis et explicable, mais aveugle à ce qui n'est pas décrit par une règle.</p>
+    <p><b>Anomaly-Based / ML</b> : Random Forest et Decision Tree (supervisés, multi-classes) et Isolation Forest (non supervisé, entraîné sur du trafic normal seulement). Capables de repérer des variantes non couvertes par les règles, avec un risque de faux positifs.</p>
+    <p><b>Décision hybride</b> : la signature prime (explicable) ; sinon le modèle ML décide. Le risque (Low à Critical) est plus élevé quand les deux méthodes concordent.</p>
+    <h3>Trafic chiffré</h3><p>Le système n'inspecte jamais les charges utiles. Il n'utilise que des métadonnées : ports, durées, tailles, nombre de paquets, drapeaux TCP. Le caractère chiffré est déduit du port (443, 993, …).</p>
+    <h3>Limites à connaître</h3>
+    <ul><li>Les modèles sont entraînés sur du trafic <b>synthétique de laboratoire</b> : les scores élevés reflètent la facilité de ce jeu de données, pas une performance en production. Pour une évaluation réaliste, utilisez NSL-KDD, CIC-IDS2017 ou UNSW-NB15 (liens dans le README).</li>
+    <li>Les données portant le badge « Simulation » ne sont <b>pas du trafic réel</b>. Seule la source « Capture live » l'est.</li>
+    <li>Ce NIDS est passif : il détecte et alerte, il ne bloque rien.</li>
+    <li>N'analysez que des réseaux pour lesquels vous avez une autorisation.</li></ul></article>
+  <article class="panel"><header><h2>Versions</h2></header><dl class="about" id="ver"></dl></article>
+</section>
+{% endblock %}

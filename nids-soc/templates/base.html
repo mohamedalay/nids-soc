@@ -1,0 +1,37 @@
+{% from "_icons.html" import icon, logo %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title|default("NIDS") }} · NIDS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l9 3v7c0 5-4 8-9 10-5-2-9-5-9-10V5z' fill='%232f7bff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body data-page="{{ active|default("error") }}" data-csrf="{{ csrf_token() }}">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">{{ logo() }}<b>NIDS</b><small>Network Intrusion<br>Detection System</small></div>
+    <nav class="nav" aria-label="Navigation principale">
+      {% for ep, url, label, ic in (pages or []) %}
+      <a href="{{ url }}" class="{{ 'active' if ep == active }}" {% if ep == active %}aria-current="page"{% endif %}>{{ icon(ic) }}<span>{{ label }}</span>{% if ep == 'alerts' %}<span class="count" id="navAlerts"></span>{% endif %}</a>
+      {% endfor %}
+    </nav>
+    <div class="sys" id="sysbox"><span class="dot"></span><div><small>System Status</small><b class="ok" id="sysState">Online</b><small>Last Update:<br><span id="sysTime">—</span></small></div></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="Ouvrir le menu">{{ icon('menu') }}</button>
+      <form class="search" id="searchForm" role="search" action="{{ url_for('pages.history') }}">{{ icon('search') }}<input type="search" name="q" placeholder="Rechercher une adresse IP…" aria-label="Rechercher une adresse IP" maxlength="64"></form>
+      <div class="top-right">
+        <a class="bell" href="{{ url_for('pages.alerts') }}" aria-label="Alertes ouvertes">{{ icon('bell') }}<span class="count" id="bellCount"></span></a>
+        <div class="user"><span class="avatar">{{ session.get('user','A')[:1]|upper }}</span><span class="uname">{{ session.get('user') }}</span>
+          <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="linkbtn" title="Se déconnecter">{{ icon('logout') }}</button></form></div>
+      </div>
+    </header>
+    <main class="content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}<script src="{{ url_for('static', filename='js/' ~ active ~ '.js') }}"></script>{% endblock %}
+</body></html>

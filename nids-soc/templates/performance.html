@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Model Performance</h1><p>Comparaison Signature-Based vs Anomaly-Based vs modèles supervisés sur le jeu de test.</p></div></div>
+<div id="notice"></div>
+<article class="panel"><header><h2>{{ icon('trend') }}Comparaison binaire (normal vs attaque)</h2><div class="right muted small" id="dsNote"></div></header>
+  <div class="tbl-wrap"><table><thead><tr><th>Méthode</th><th>Type</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">FPR</th><th class="num">Faux positifs</th><th class="num">Faux négatifs</th><th class="num">Entraînement (s)</th><th class="num">Prédiction (ms/flux)</th></tr></thead><tbody id="cmp"></tbody></table></div></article>
+<section class="grid g2">
+  <article class="panel"><header><h2>Métriques par méthode</h2></header><div class="chart-box"><canvas id="cBars"></canvas></div></article>
+  <article class="panel"><header><h2>Faux positifs / faux négatifs</h2></header><div class="chart-box"><canvas id="cErr"></canvas></div></article>
+</section>
+<article class="panel"><header><h2>Matrices de confusion</h2><div class="right"><select id="cmModel"></select><div class="seg" id="cmKind"><button data-k="binary" class="on">Binaire</button><button data-k="multi">Multi-classes</button></div></div></header>
+  <div class="grid g2"><div class="tbl-wrap" id="cmBox"></div><div id="pcBox"></div></div></article>
+{% endblock %}

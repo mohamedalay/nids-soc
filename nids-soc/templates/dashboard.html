@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<section class="hero">
+  <svg class="shield icon" viewBox="0 0 24 24" style="stroke-width:1.4;width:58px;height:58px"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+  <div><h1>Welcome to NIDS</h1><p>Real-time network monitoring and intrusion detection</p></div>
+  <div class="pill off" id="monPill" title="Démarrer ou arrêter la surveillance"><span class="pulse"></span><span id="monText">Monitoring Paused</span><button id="monBtn" aria-label="Démarrer / arrêter la surveillance">{{ icon('play') }}</button></div>
+</section>
+<div id="notice"></div>
+<section class="grid g4">
+  <article class="stat blue"><div class="ico">{{ icon('db') }}</div><div><div class="lbl">Total Packets</div><div class="val" id="vPk">—</div></div><div class="delta" id="dPk"></div><canvas id="sPk"></canvas></article>
+  <article class="stat green"><div class="ico">{{ icon('shield') }}</div><div><div class="lbl">Normal Traffic</div><div class="val" id="vNo">—</div></div><div class="delta" id="dNo"></div><canvas id="sNo"></canvas></article>
+  <article class="stat red"><div class="ico">{{ icon('alert') }}</div><div><div class="lbl">Suspicious Traffic</div><div class="val" id="vSu">—</div></div><div class="delta" id="dSu"></div><canvas id="sSu"></canvas></article>
+  <article class="stat purple"><div class="ico">{{ icon('bell') }}</div><div><div class="lbl">Alerts</div><div class="val" id="vAl">—</div></div><div class="delta" id="dAl"></div><canvas id="sAl"></canvas></article>
+</section>
+<section class="grid g-main">
+  <article class="panel"><header><h2>{{ icon('chart') }}Network Traffic Overview</h2>
+    <div class="right"><select id="source" aria-label="Source des données"><option value="all">Toutes sources</option><option value="simulation">Simulation labo</option><option value="capture">Capture live</option><option value="csv">Import CSV</option><option value="api">API</option></select>
+    <div class="seg" id="rangeSeg" role="group" aria-label="Période"><button data-r="1h" class="on">1h</button><button data-r="6h">6h</button><button data-r="24h">24h</button><button data-r="7d">7d</button></div></div></header>
+    <div class="legend"><span><i style="background:#22d36b"></i>Normal</span><span><i style="background:#ff9f2e"></i>Suspicious</span><span><i style="background:#ff3b4e"></i>Critical</span><span class="muted small">paquets / intervalle</span></div>
+    <div class="chart-box"><canvas id="cTraffic" aria-label="Trafic réseau par période"></canvas></div></article>
+  <article class="panel"><header><h2>{{ icon('shield') }}Threat Distribution</h2></header>
+    <div class="donut-wrap"><div class="donut"><canvas id="cDonut"></canvas><div class="center"><b id="dnPct">—</b><span>Anomalies</span></div></div><div class="dlegend" id="dnLegend"></div></div>
+    <p class="muted small" style="margin:12px 0 0">Répartition des flux par classe détectée sur la période.</p></article>
+  <article class="panel risk" id="risk" data-level="low"><header><h2>{{ icon('shield') }}Current Risk Level</h2></header>
+    <svg class="tri icon" viewBox="0 0 24 24" style="stroke-width:1.4"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg>
+    <div class="lvl" id="riskLvl">LOW</div><p id="riskMsg">—</p><p class="small muted" id="riskSub"></p></article>
+</section>
+<section class="grid g-low">
+  <article class="panel"><header><h2>{{ icon('bell') }}Recent Alerts</h2><div class="right"><a class="link" href="{{ url_for('pages.alerts') }}">View All →</a></div></header>
+    <div class="tbl-wrap"><table><thead><tr><th>Time</th><th>Type</th><th>Source IP</th><th>Details</th><th>Severity</th></tr></thead><tbody id="alertsBody"><tr><td colspan="5" class="muted">Chargement…</td></tr></tbody></table></div></article>
+  <article class="panel"><header><h2>{{ icon('brain') }}ML Model Performance</h2><div class="right"><a class="link" href="{{ url_for('pages.performance') }}">View Details →</a></div></header>
+    <div class="donut-wrap" style="justify-content:flex-start"><div class="gauge"><canvas id="cGauge"></canvas><div class="center"><b id="gAcc">—</b><span>Accuracy</span></div></div>
+      <div class="kv"><div>Precision<b id="mPr">—</b></div><div>Recall<b id="mRe">—</b></div><div>F1-Score<b id="mF1">—</b></div></div></div>
+    <div class="okline" id="mInfo"></div></article>
+</section>
+{% endblock %}

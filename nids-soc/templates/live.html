@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Live Network Monitoring</h1><p>Flux analysés en continu par le pipeline hybride (signatures + ML).</p></div></div>
+<div id="notice"></div>
+<section class="grid g-split">
+  <article class="panel"><header><h2>{{ icon('wifi') }}Contrôle de la surveillance</h2><div class="right"><span class="badge" id="monBadge">Arrêtée</span></div></header>
+    <div class="filters">
+      <label class="muted" for="mode">Source</label><select id="mode"><option value="simulation">Simulation de laboratoire (trafic synthétique)</option><option value="capture">Capture réseau live (Scapy / Npcap)</option></select>
+      <label class="muted" for="scenario">Scénario</label><select id="scenario"><option value="mixed">Mixte (normal + attaques)</option><option value="normal">Normal uniquement</option><option value="portscan">Scans de ports fréquents</option><option value="dos">Attaques DoS fréquentes</option><option value="suspicious">Connexions suspectes fréquentes</option></select>
+      <button class="btn green" id="startBtn">{{ icon('play') }}Démarrer</button><button class="btn danger" id="stopBtn" disabled>{{ icon('pause') }}Arrêter</button></div>
+    <div id="captureBox" hidden class="banner warn" style="margin-bottom:12px"><div><b>Capture live</b> : n'analysez que des réseaux pour lesquels vous avez une autorisation écrite. Sous Windows : Npcap + terminal administrateur. Interface et filtre BPF : page Settings.<br><label><input type="checkbox" id="authBox"> Je confirme être autorisé à surveiller ce réseau.</label></div></div>
+    <div class="kpis"><div class="kpi"><span>Flux analysés (session)</span><b id="kFlows">0</b></div><div class="kpi"><span>Lots traités</span><b id="kBatches">0</b></div><div class="kpi"><span>Flux / s (dernière minute)</span><b id="kRate">0</b></div><div class="kpi"><span>Alertes ouvertes</span><b id="kAlerts">0</b></div></div></article>
+  <article class="panel"><header><h2>{{ icon('chart') }}Débit (flux / 5 s)</h2></header><div class="chart-box sm"><canvas id="cRate"></canvas></div></article>
+</section>
+<article class="panel"><header><h2>{{ icon('history') }}Derniers flux</h2><div class="right"><label class="muted small"><input type="checkbox" id="onlyAtt"> Menaces uniquement</label></div></header>
+  <div class="tbl-wrap"><table><thead><tr><th>Heure</th><th>Source</th><th>Destination</th><th>Proto</th><th class="num">Paquets</th><th class="num">Octets</th><th>Classe</th><th>Risque</th><th>Détecteur</th><th>Origine</th></tr></thead><tbody id="liveBody"></tbody></table></div>
+  <div class="empty" id="liveEmpty">Aucun flux pour l'instant. Démarrez la surveillance ci-dessus.</div></article>
+{% endblock %}

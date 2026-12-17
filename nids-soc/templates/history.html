@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Detection History</h1><p>Historique complet des flux analysés, avec filtres et export CSV.</p></div>
+  <div class="actions"><a class="btn ghost" id="exportBtn" href="/api/flows/export.csv">{{ icon('download') }}Exporter CSV</a></div></div>
+<article class="panel"><form class="filters" id="filters">
+  <input type="search" id="fQ" placeholder="Adresse IP…" maxlength="64"><select id="fLabel"><option value="">Toutes classes</option><option value="normal">Normal</option><option value="dos">DoS</option><option value="portscan">Port scan</option><option value="suspicious">Suspicious</option><option value="anomaly">Anomaly</option></select>
+  <select id="fRisk"><option value="">Tous risques</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+  <select id="fDet"><option value="">Tous détecteurs</option><option value="signature">Signature seule</option><option value="ml">ML seul</option><option value="signature+ml">Signature + ML</option></select>
+  <select id="fSrc"><option value="">Toutes sources</option><option value="simulation">Simulation labo</option><option value="capture">Capture live</option><option value="csv">Import CSV</option><option value="api">API</option></select>
+  <button class="btn" type="submit">Filtrer</button></form>
+  <div class="tbl-wrap"><table><thead><tr><th>Date / heure</th><th>Source</th><th>Destination</th><th>Proto</th><th class="num">Paquets</th><th class="num">Octets</th><th>Classe</th><th>Risque</th><th>Détecteur</th><th>Règle</th><th>ML (modèle)</th><th>Origine</th></tr></thead><tbody id="body"></tbody></table></div>
+  <div class="pager"><span id="total"></span><button class="btn ghost sm" id="prev">← Précédent</button><span id="pageInfo"></span><button class="btn ghost sm" id="next">Suivant →</button></div></article>
+{% endblock %}

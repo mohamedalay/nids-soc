@@ -1,0 +1,16 @@
+{% from "_icons.html" import icon, logo %}<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion · NIDS</title><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body class="login-page">
+<form class="login" method="post" autocomplete="on">
+  <div class="brand">{{ logo() }}</div>
+  <h1>NIDS · Security Operations</h1><p class="sub">Connexion administrateur</p>
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="u">Identifiant</label><div class="field">{{ icon('user') }}<input id="u" name="username" type="text" required autofocus autocomplete="username" maxlength="64"></div>
+  <label for="p">Mot de passe</label><div class="field">{{ icon('lock') }}<input id="p" name="password" type="password" required autocomplete="current-password" maxlength="128"><button class="eye" type="button" id="eye" aria-label="Afficher le mot de passe">{{ icon('eye') }}</button></div>
+  <button class="btn" type="submit">Se connecter</button>
+  <p class="foot">Accès réservé aux administrateurs autorisés.<br>Les tentatives de connexion sont journalisées.</p>
+</form>
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body></html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Alerts Management</h1><p>Triez, filtrez et traitez les alertes générées automatiquement.</p></div>
+  <div class="actions"><button class="btn ghost" id="ackAll">{{ icon('check') }}Acquitter la sélection</button><button class="btn ghost" id="fpSel">Marquer faux positif</button></div></div>
+<section class="kpis" id="kpis"></section>
+<article class="panel"><div class="filters">
+  <select id="fStatus"><option value="">Tous les statuts</option><option value="open">Ouvertes</option><option value="acknowledged">Acquittées</option><option value="resolved">Résolues</option><option value="false_positive">Faux positifs</option></select>
+  <select id="fSev"><option value="">Toutes sévérités</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+  <select id="fLabel"><option value="">Tous types</option><option value="dos">DoS</option><option value="portscan">Port scan</option><option value="suspicious">Suspicious</option><option value="anomaly">Anomaly</option></select>
+  <input type="search" id="fQ" placeholder="IP ou détail…" maxlength="64"></div>
+  <div class="tbl-wrap"><table><thead><tr><th><input type="checkbox" id="selAll" aria-label="Tout sélectionner"></th><th>Dernière activité</th><th>Type</th><th>Source</th><th>Cible</th><th>Détails</th><th class="num">Flux</th><th>Sévérité</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="body"></tbody></table></div>
+  <div class="pager"><button class="btn ghost sm" id="prev">← Précédent</button><span id="pageInfo"></span><button class="btn ghost sm" id="next">Suivant →</button></div></article>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Machine Learning</h1><p>Modèles de détection, entraînement reproductible et test d'un flux.</p></div></div>
+<div id="notice"></div>
+<section class="grid g3" id="cards"></section>
+<section class="grid g-split">
+  <article class="panel"><header><h2>{{ icon('cpu') }}Entraîner les modèles</h2></header>
+    <p class="muted" style="margin-top:0">Génère un jeu de données synthétique étiqueté, entraîne Random Forest, Decision Tree et Isolation Forest, évalue aussi les signatures, et sauvegarde le tout. Même graine = mêmes résultats.</p>
+    <div class="filters"><label class="muted" for="nFlows">Nombre de flux</label><input type="number" id="nFlows" value="20000" min="3000" max="60000" step="1000" style="width:110px"><label class="muted" for="seed">Graine</label><input type="number" id="seed" value="42" min="0" max="1000000" style="width:100px"><button class="btn" id="trainBtn">{{ icon('refresh') }}Entraîner</button></div>
+    <div class="progress" hidden id="trainProg"><i></i></div><p class="muted small" id="trainMsg"></p>
+    <div id="dsInfo" class="muted small"></div></article>
+  <article class="panel"><header><h2>Importance des variables</h2><div class="right"><select id="impModel"><option value="random_forest">Random Forest</option><option value="decision_tree">Decision Tree</option></select></div></header><div class="chart-box"><canvas id="cImp"></canvas></div></article>
+</section>
+<article class="panel"><header><h2>{{ icon('search') }}Tester un flux</h2></header>
+  <p class="muted" style="margin-top:0">Saisissez les métadonnées d'un flux : signature et modèles répondent, avec le temps de prédiction. Rien n'est enregistré.</p>
+  <form id="predForm" class="filters" style="align-items:end">
+    <div><label class="muted small" for="pPreset">Exemple</label><br><select id="pPreset"><option value="web">Navigation HTTPS</option><option value="scan">Scan de ports</option><option value="syn">SYN flood</option><option value="ssh">Brute force SSH</option></select></div>
+    <div><label class="muted small">Proto</label><br><select name="proto"><option>tcp</option><option>udp</option><option>icmp</option></select></div>
+    <div><label class="muted small">IP source</label><br><input name="src_ip" value="192.168.1.20" style="width:130px"></div><div><label class="muted small">IP dest.</label><br><input name="dst_ip" value="10.0.0.5" style="width:120px"></div>
+    <div><label class="muted small">Port dest.</label><br><input name="dst_port" type="number" value="443" style="width:80px"></div><div><label class="muted small">Durée (s)</label><br><input name="duration" type="number" step="any" value="0.8" style="width:80px"></div>
+    <div><label class="muted small">Paq. →</label><br><input name="fwd_packets" type="number" value="9" style="width:70px"></div><div><label class="muted small">Paq. ←</label><br><input name="bwd_packets" type="number" value="12" style="width:70px"></div>
+    <div><label class="muted small">Octets →</label><br><input name="fwd_bytes" type="number" value="1200" style="width:85px"></div><div><label class="muted small">Octets ←</label><br><input name="bwd_bytes" type="number" value="9800" style="width:85px"></div>
+    <div><label class="muted small">SYN</label><br><input name="syn_count" type="number" value="1" style="width:55px"></div><div><label class="muted small">RST</label><br><input name="rst_count" type="number" value="0" style="width:55px"></div>
+    <div><label class="muted small" title="Connexions de la source dans la fenêtre">Conn. src</label><br><input name="src_conn_count" type="number" value="3" style="width:65px"></div>
+    <div><label class="muted small" title="Ports distincts visés par la source">Ports dist.</label><br><input name="src_distinct_ports" type="number" value="1" style="width:65px"></div>
+    <div><label class="muted small" title="Connexions reçues par la cible">Conn. cible</label><br><input name="dst_conn_count" type="number" value="12" style="width:65px"></div>
+    <button class="btn" type="submit">Prédire</button></form>
+  <div class="tbl-wrap"><table><thead><tr><th>Méthode</th><th>Verdict</th><th class="num">Confiance</th><th class="num">Temps (ms)</th></tr></thead><tbody id="predBody"><tr><td colspan="4" class="muted">Aucune prédiction.</td></tr></tbody></table></div></article>
+{% endblock %}
